@@ -785,7 +785,7 @@
       color: var(--text-muted);
     }
 
-    .footer-left .name { color: var(--text); font-weight: 700; }
+    .footer-left .name { color: var(--text-muted); font-size: 0.8rem; }
 
     .footer-right {
       display: flex;
