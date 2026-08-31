@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selaki Leshilo | EIE Portfolio</title>
+
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- style sheet -->
+   <link rel="stylesheet" href="app.css">
+
+</head>
+<body>
+
+  <!-- Ambient glow -->
+  <div class="glow-wrap">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <!-- Audio -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="Awe Mah 2.0.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Music Widget -->
+  <div class="music-widget" id="musicWidget" title="Toggle background music">
+    <div class="eq-bars">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </div>
+    <i class="fa-solid fa-music"></i>
+    <span id="musicText">BGM</span>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">selaki<span>.</span></a>
+    <div class="nav-links" id="navLinks">
+      <span class="mobile-nav-label">Navigation</span>
+      <a href="#home"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="#about"><i class="fa-solid fa-user"></i> About</a>
+      <a href="#skills"><i class="fa-solid fa-code"></i> Skills</a>
+      <a href="#projects"><i class="fa-solid fa-diagram-project"></i> Projects</a>
+      <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+    </div>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-status">
+      <div class="status-dot"></div>
+      7nth Year EIE Student
+    </div>
+    <h1>
+      I'm Selaki Leshilo.<br>
+      I build things that<br>
+      run on <span class="accent">electrons</span>.
+    </h1>
+    <div class="typing-wrap">
+      <span id="typingText"></span><span class="typing-cursor"></span>
+    </div>
+    <p class="hero-desc">
+      Electrical and Information Engineering student who turns
+      ideas into working hardware and real solutions.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-arrow-down"></i> View projects</a>
+      <a href="#contact" class="btn btn-ghost"><i class="fa-regular fa-paper-plane"></i> Contact me</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <span class="section-label reveal">About</span>
+    <h2 class="section-title reveal">Who I am</h2>
+    <p class="section-sub reveal">Engineering student with a soldering iron addiction.</p>
+    <div class="about-grid">
+      <div class="about-photo-wrap reveal-left">
+        <div class="about-photo">
+          SL
+          <div class="about-photo-bar"></div>
+        </div>
+        <div class="about-photo-ring"></div>
+      </div>
+      <div class="about-text reveal-right">
+        <p>
+          I study <strong>Electrical and Information Engineering</strong> because
+          I genuinely want to understand how everything around us works &#8212;
+          from the power grid to the phone in your pocket.
+        </p>
+        <p>
+          I'm the kind of person who takes things apart to see how they work,
+          and <strong>usually</strong> puts them back together. My happy place is
+          somewhere between a breadboard and a terminal window.
+        </p>
+        <p>
+          Outside engineering: football, music discovery, and anything
+          space-related.
+        </p>
+        <div class="about-stats">
+          <div class="stat reveal-scale">
+            <div class="stat-number" data-target="10">0<span class="stat-accent">+</span></div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat reveal-scale">
+            <div class="stat-number" data-target="5">0<span class="stat-accent">+</span></div>
+            <div class="stat-label">Tools</div>
+          </div>
+          <div class="stat reveal-scale">
+            <div class="stat-number" data-target="2">0<span class="stat-accent">+</span></div>
+            <div class="stat-label">Years</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <span class="section-label reveal">Skills</span>
+    <h2 class="section-title reveal">What I work with</h2>
+    <p class="section-sub reveal">Tools and concepts I use regularly.</p>
+    <div class="skills-grid reveal">
+      <div class="skill-cell">
+        <span class="skill-num">01</span>
+        <div class="skill-icon"><i class="fa-solid fa-microchip"></i></div>
+        <h3>Circuit Design</h3>
+        <p>Analog/digital circuits, PCB layout, LTspice, Proteus.</p>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="75%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <span class="skill-num">02</span>
+        <div class="skill-icon"><i class="fa-solid fa-gears"></i></div>
+        <h3>Embedded Systems</h3>
+        <p>Arduino, ESP32, RPi, sensors and real-time control.</p>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="70%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <span class="skill-num">03</span>
+        <div class="skill-icon"><i class="fa-solid fa-terminal"></i></div>
+        <h3>Programming</h3>
+        <p>C/C++, Python, MATLAB for signals and data.</p>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="65%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <span class="skill-num">04</span>
+        <div class="skill-icon"><i class="fa-solid fa-wave-square"></i></div>
+        <h3>Signals &amp; Systems</h3>
+        <p>Fourier, filtering, modulation, comm theory.</p>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="60%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <span class="skill-num">05</span>
+        <div class="skill-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Power Systems</h3>
+        <p>AC/DC, transformers, motors, renewables.</p>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="55%"></div></div>
+      </div>
+      <div class="skill-cell">
+        <span class="skill-num">06</span>
+        <div class="skill-icon"><i class="fa-solid fa-wifi"></i></div>
+        <h3>IoT &amp; Networking</h3>
+        <p>MQTT, WiFi/BLE, sensor nets, dashboards.</p>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="50%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <span class="section-label reveal">Work</span>
+    <h2 class="section-title reveal">Selected projects</h2>
+    <p class="section-sub reveal">Things I've built and learned from.</p>
+    <div class="projects-list">
+      <div class="project-row reveal">
+        <div class="project-icon"><i class="fa-solid fa-lightbulb"></i></div>
+        <div class="project-details">
+          <h3>Li-Fi Audio Transmitter</h3>
+          <p>Stereo audio transmitted over an LED beam using AM and a photodiode receiver.</p>
+          <div class="project-tags">
+            <span>Analog</span><span>Op-Amps</span><span>LED</span>
+          </div>
+        </div>
+        <div class="project-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      <div class="project-row reveal">
+        <div class="project-icon"><i class="fa-solid fa-cloud-sun-rain"></i></div>
+        <div class="project-details">
+          <h3>IoT Weather Station</h3>
+          <p>ESP32 logging temp, humidity, pressure to a live MQTT dashboard.</p>
+          <div class="project-tags">
+            <span>ESP32</span><span>MQTT</span><span>Python</span>
+          </div>
+        </div>
+        <div class="project-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      <div class="project-row reveal">
+        <div class="project-icon"><i class="fa-solid fa-robot"></i></div>
+        <div class="project-details">
+          <h3>Line-Following Robot</h3>
+          <p>Autonomous robot with IR sensors and PID control for path tracking.</p>
+          <div class="project-tags">
+            <span>Arduino</span><span>PID</span><span>Motors</span>
+          </div>
+        </div>
+        <div class="project-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <span class="section-label reveal">Contact</span>
+    <h2 class="section-title reveal">Let's talk</h2>
+    <p class="section-sub reveal">Got an idea or just want to connect?</p>
+    <div class="contact-grid">
+      <div class="contact-left reveal-left">
+        <h3>Reach out</h3>
+        <p>I'm always interested in hearing about new projects or opportunities.</p>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div class="contact-meta">
+            <strong>Email</strong>
+            <div class="contact-meta-sub">selaki198@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div class="contact-meta">
+            <strong>Location</strong>
+            <div class="contact-meta-sub">South Africa</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="contact-meta">
+            <strong>Studies</strong>
+            <div class="contact-meta-sub">2nd Year EIE</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Working Contact Form -->
+      <form class="contact-form reveal-right" id="contactForm">
+        <!-- Anti-Spam HoneyPot -->
+        <input type="text" name="_honey" style="display:none">
+        <!-- Prevent Captchas -->
+        <input type="hidden" name="_captcha" value="false">
+        <!-- Custom Subject in your Gmail inbox -->
+        <input type="hidden" name="_subject" value="New Portfolio Contact from Website!">
+
+        <input type="text" name="name" id="formName" placeholder="Your Name" required>
+        <input type="email" name="email" id="formEmail" placeholder="Your Email" required>
+        <textarea name="message" id="formMessage" placeholder="Your Message" required></textarea>
+        
+        <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%; justify-content:center;">
+          <i class="fa-solid fa-paper-plane" id="btnIcon"></i> <span id="btnText">Send message</span>
+        </button>
+
+        <div class="form-status" id="formStatus"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <i class="fa-regular fa-copyright"></i> <span id="year"></span> <span class="name">Selaki Leshilo</span>. All Rights Reserved.
+      </div>
+      <div class="footer-right">
+        <a href="#" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" title="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <button class="scroll-top" id="scrollTop"><i class="fa-solid fa-chevron-up"></i></button>
+
+  <script src="app.js"></script>
+</body>
+</html>
