@@ -1,222 +1,88 @@
- document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 
-    /* ===== WORKING EMAIL CONTACT FORM ===== */
-    const contactForm = document.getElementById("contactForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const btnIcon = document.getElementById("btnIcon");
-    const btnText = document.getElementById("btnText");
-    const formStatus = document.getElementById("formStatus");
+/* form */
+const contactForm=document.getElementById("contactForm"),submitBtn=document.getElementById("submitBtn"),btnIcon=document.getElementById("btnIcon"),btnText=document.getElementById("btnText"),formStatus=document.getElementById("formStatus");
+contactForm.addEventListener("submit",async(e)=>{
+  e.preventDefault();submitBtn.disabled=true;btnIcon.className="fa-solid fa-spinner fa-spin";btnText.textContent="Sending...";formStatus.style.display="none";
+  try{
+    const res=await fetch("https://formsubmit.co/ajax/selaki198@gmail.com",{method:"POST",headers:{"Accept":"application/json"},body:new FormData(contactForm)});
+    if(!res.ok) throw 0;
+    btnIcon.className="fa-solid fa-check";btnText.textContent="Sent!";formStatus.className="form-status ok";formStatus.innerHTML='<i class="fa-solid fa-circle-check"></i> Message sent!';contactForm.reset();
+    setTimeout(()=>{submitBtn.disabled=false;btnIcon.className="fa-solid fa-paper-plane";btnText.textContent="Send message"},2500);
+  }catch{
+    submitBtn.disabled=false;btnIcon.className="fa-solid fa-triangle-exclamation";btnText.textContent="Try again";
+    formStatus.className="form-status err";formStatus.innerHTML='<i class="fa-solid fa-circle-exclamation"></i> Could not send. Email selaki198@gmail.com';
+  }
+});
 
-    contactForm.addEventListener("submit", function(e) {
-      e.preventDefault();
+/* reveals */
+const io=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")})},{threshold:.12,rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".reveal,.fluid,.section-title").forEach(el=>io.observe(el));
 
-      // UI: Loading State
-      submitBtn.disabled = true;
-      btnIcon.className = "fa-solid fa-spinner fa-spin";
-      btnText.textContent = "Sending...";
-      formStatus.className = "form-status";
-      formStatus.style.display = "none";
+/* mobile menu — compact dropdown */
+const ham=document.getElementById("ham"),mnav=document.getElementById("mnav");
+ham.onclick=e=>{e.stopPropagation();mnav.classList.toggle("on")};
+mnav.querySelectorAll("a").forEach(a=>a.onclick=()=>mnav.classList.remove("on"));
+document.addEventListener("click",e=>{
+  if(!mnav.contains(e.target) && !ham.contains(e.target)) mnav.classList.remove("on");
+});
 
-      const formData = new FormData(contactForm);
+/* extra: hard-stop iOS pinch zoom just in case */
+document.addEventListener('gesturestart', e=>e.preventDefault());
+document.addEventListener('dblclick', e=>e.preventDefault(), {passive:false});
 
-      // Submit via FormSubmit AJAX endpoint
-      fetch("https://formsubmit.co/ajax/selaki198@gmail.com", {
-        method: "POST",
-        headers: { 
-          'Accept': 'application/json'
-        },
-        body: formData
-      })
-      .then(response => response.json())
-      .then(data => {
-        // UI: Success State
-        submitBtn.disabled = false;
-        btnIcon.className = "fa-solid fa-check";
-        btnText.textContent = "Sent!";
-        formStatus.className = "form-status success";
-        formStatus.innerHTML = '<i class="fa-solid fa-circle-check"></i> Message sent successfully! Selaki will get back to you soon.';
-        contactForm.reset();
-
-        // Reset button after 4 seconds
-        setTimeout(() => {
-          btnIcon.className = "fa-solid fa-paper-plane";
-          btnText.textContent = "Send message";
-          formStatus.style.display = "none";
-        }, 4000);
-      })
-      .catch(error => {
-        // UI: Error State
-        submitBtn.disabled = false;
-        btnIcon.className = "fa-solid fa-triangle-exclamation";
-        btnText.textContent = "Try again";
-        formStatus.className = "form-status error";
-        formStatus.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Something went wrong. Please check your connection.';
-      });
+/* music */
+const YT_API_KEY="AIzaSyCSoHoz7LOMSCIC8sslhafFPu7TXFZqUlw";
+const DEFAULT_ID="jfKfPfyJRdk";
+const gadget=document.getElementById("gadget"),pblur=document.getElementById("pblur"),gBg=document.getElementById("gBg"),gOrb=document.getElementById("gOrb"),gArt=document.getElementById("gArt"),gTitle=document.getElementById("gTitle"),gArtist=document.getElementById("gArtist"),playIcon=document.getElementById("playIcon"),muteIcon=document.getElementById("muteIcon"),gSearch=document.getElementById("gSearch"),gResults=document.getElementById("gResults");
+let yt,ready=false,playing=false,muted=false,curId=DEFAULT_ID,hist=[{id:DEFAULT_ID,title:"Lofi Girl",artist:"Chill Beats"}],hIdx=0;
+function extractId(u){u=(u||"").trim();if(/^[\w-]{11}$/.test(u))return u;const m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|shorts\/|live\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);return m?m[1]:null}
+function setCover(id){const url=`https://img.youtube.com/vi/${id}/mqdefault.jpg`;gBg.style.backgroundImage=`url("${url}")`;gOrb.style.backgroundImage=`url("${url}")`;gArt.src=url}
+function loadTrack(id,title,artist){if(!ready)return;curId=id;gTitle.textContent=title||"Loading…";gArtist.textContent=artist||"";setCover(id);if(hIdx<hist.length-1)hist=hist.slice(0,hIdx+1);hist.push({id,title:title||"",artist:artist||""});hIdx=hist.length-1;yt.loadVideoById({videoId:id});gResults.innerHTML="";gSearch.value=""}
+const tag=document.createElement("script");tag.src="https://www.youtube.com/iframe_api";document.head.appendChild(tag);
+window.onYouTubeIframeAPIReady=function(){
+  yt=new YT.Player("ytPlayer",{height:"200",width:"200",videoId:curId,playerVars:{autoplay:0,controls:0,playsinline:1,rel:0,modestbranding:1},
+    events:{
+      onReady:()=>{ready=true;yt.setVolume(35);setCover(curId);gTitle.textContent="Lofi Girl";gArtist.textContent="Ready — tap to start"},
+      onStateChange:(e)=>{
+        if(e.data===YT.PlayerState.PLAYING){playing=true;playIcon.className="fa-solid fa-pause";gadget.classList.add("playing");try{const v=yt.getVideoData();if(v?.title)gTitle.textContent=v.title;if(v?.author)gArtist.textContent=v.author;if(v?.video_id)setCover(v.video_id)}catch{}}
+        else if(e.data===YT.PlayerState.PAUSED){playing=false;playIcon.className="fa-solid fa-play";gadget.classList.remove("playing")}
+        else if(e.data===YT.PlayerState.ENDED){try{yt.seekTo(0,true);yt.playVideo()}catch{}}
+      },
+      onError:()=>{gTitle.textContent="Unavailable";gArtist.textContent="Try another song"}
+    }});
+};
+function openG(){gadget.classList.remove("collapsed");pblur.classList.add("on")}
+function closeG(){gadget.classList.add("collapsed");pblur.classList.remove("on");gResults.innerHTML=""}
+gadget.addEventListener("click",()=>{if(gadget.classList.contains("collapsed"))openG()});
+pblur.addEventListener("click",closeG);
+document.getElementById("gClose").onclick=e=>{e.stopPropagation();closeG()};
+document.getElementById("gPlay").onclick=e=>{e.stopPropagation();if(!ready)return;playing?yt.pauseVideo():yt.playVideo()};
+document.getElementById("gPrev").onclick=e=>{e.stopPropagation();if(hIdx>0){hIdx--;const t=hist[hIdx];loadTrack(t.id,t.title,t.artist)}};
+document.getElementById("gNext").onclick=e=>{e.stopPropagation();if(hIdx<hist.length-1){hIdx++;const t=hist[hIdx];loadTrack(t.id,t.title,t.artist)}else{const r=["jfKfPfyJRdk","4xDzrJKXOOY","Dx5qFachd3A","rUxyKA_-grg"];loadTrack(r[Math.random()*r.length|0],"Random vibe","Mix")}};
+document.getElementById("gMute").onclick=e=>{e.stopPropagation();if(!ready)return;muted=!muted;if(muted){yt.mute();muteIcon.className="fa-solid fa-volume-xmark"}else{yt.unMute();muteIcon.className="fa-solid fa-volume-high"}};
+let started=false;function unlock(){if(!started&&ready){yt.playVideo();started=true}}
+addEventListener("click",unlock,{once:true});addEventListener("touchstart",unlock,{once:true});addEventListener("scroll",unlock,{once:true});
+let timer=null;
+gSearch.addEventListener("click",e=>e.stopPropagation());
+gSearch.addEventListener("input",()=>{
+  clearTimeout(timer);const val=gSearch.value.trim();if(!val){gResults.innerHTML="";return}
+  const id=extractId(val);
+  if(id){gResults.innerHTML=`<div class="g-item" id="directPlay"><img src="https://img.youtube.com/vi/${id}/default.jpg"><div style="min-width:0"><div class="t">Play pasted link</div><div class="a">Direct load</div></div></div>`;document.getElementById("directPlay").onclick=()=>loadTrack(id,"Custom track","Link");return}
+  timer=setTimeout(()=>searchSongs(val),350);
+});
+function searchSongs(q){
+  if(!YT_API_KEY){gResults.innerHTML=`<div class="g-msg">Paste a YouTube link or set API key.</div>`;return}
+  gResults.innerHTML=`<div class="g-msg"><i class="fa-solid fa-spinner fa-spin"></i> Searching…</div>`;
+  fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=8&videoCategoryId=10&q=${encodeURIComponent(q)}&key=${YT_API_KEY}`)
+  .then(r=>r.json()).then(data=>{
+    if(!data.items?.length){gResults.innerHTML=`<div class="g-msg">No results</div>`;return}
+    gResults.innerHTML="";
+    data.items.forEach(item=>{
+      const id=item.id.videoId,title=(item.snippet.title||"").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'"),artist=item.snippet.channelTitle||"YouTube",thumb=item.snippet.thumbnails?.default?.url||`https://img.youtube.com/vi/${id}/default.jpg`;
+      const div=document.createElement("div");div.className="g-item";
+      div.innerHTML=`<img src="${thumb}"><div style="min-width:0;flex:1"><div class="t">${title}</div><div class="a">${artist}</div></div>`;
+      div.onclick=()=>loadTrack(id,title,artist);gResults.appendChild(div);
     });
-
-    /* ===== MUSIC ===== */
-    var audio = document.getElementById("bgMusic");
-    var musicWidget = document.getElementById("musicWidget");
-    var musicText = document.getElementById("musicText");
-    var isMusicStarted = false;
-
-    audio.volume = 0.2;
-
-    function playAudio() {
-      audio.play().then(function() {
-        musicWidget.classList.add("playing");
-        musicText.textContent = "Playing";
-        isMusicStarted = true;
-      }).catch(function() {
-        musicWidget.classList.remove("playing");
-        musicText.textContent = "Tap to play";
-      });
-    }
-
-    function pauseAudio() {
-      audio.pause();
-      musicWidget.classList.remove("playing");
-      musicText.textContent = "Paused";
-    }
-
-    musicWidget.addEventListener("click", function() {
-      if (audio.paused) { playAudio(); }
-      else { pauseAudio(); }
-    });
-
-    playAudio();
-
-    function unlockAudio() {
-      if (!isMusicStarted) { playAudio(); }
-      window.removeEventListener("click", unlockAudio);
-      window.removeEventListener("touchstart", unlockAudio);
-      window.removeEventListener("scroll", unlockAudio);
-    }
-
-    window.addEventListener("click", unlockAudio, { once: true });
-    window.addEventListener("touchstart", unlockAudio, { once: true });
-    window.addEventListener("scroll", unlockAudio, { once: true });
-
-    /* ===== TYPING ===== */
-    var phrases = ["Circuit designer.", "Embedded developer.", "Signal enthusiast.", "Problem solver."];
-    var pi = 0, ci = 0, isDel = false;
-    var te = document.getElementById("typingText");
-
-    function typeLoop() {
-      var w = phrases[pi];
-      if (isDel) { te.textContent = w.substring(0, ci); ci--; }
-      else { te.textContent = w.substring(0, ci); ci++; }
-      var sp = isDel ? 35 : 70;
-      if (!isDel && ci > w.length) { sp = 2000; isDel = true; }
-      if (isDel && ci < 0) { isDel = false; pi = (pi + 1) % phrases.length; ci = 0; sp = 400; }
-      setTimeout(typeLoop, sp);
-    }
-    typeLoop();
-
-    /* ===== MENU ===== */
-    var ham = document.getElementById("hamburger");
-    var nls = document.getElementById("navLinks");
-    var ovr = document.getElementById("navOverlay");
-
-    function togMenu() {
-      ham.classList.toggle("active");
-      nls.classList.toggle("open");
-      ovr.classList.toggle("active");
-      document.body.style.overflow = nls.classList.contains("open") ? "hidden" : "";
-    }
-
-    function clsMenu() {
-      ham.classList.remove("active");
-      nls.classList.remove("open");
-      ovr.classList.remove("active");
-      document.body.style.overflow = "";
-    }
-
-    ham.addEventListener("click", togMenu);
-    ovr.addEventListener("click", clsMenu);
-
-    var nAs = nls.querySelectorAll("a");
-    for (var i = 0; i < nAs.length; i++) { nAs[i].addEventListener("click", clsMenu); }
-
-    /* ===== SCROLL ===== */
-    window.addEventListener("scroll", function() {
-      var n = document.getElementById("navbar");
-      var s = document.getElementById("scrollTop");
-      if (window.scrollY > 50) { n.classList.add("scrolled"); } else { n.classList.remove("scrolled"); }
-      if (window.scrollY > 400) { s.classList.add("visible"); } else { s.classList.remove("visible"); }
-    });
-
-    document.getElementById("scrollTop").addEventListener("click", function() {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    /* ===== REVEAL ===== */
-    var rEls = document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-scale");
-    var obs = new IntersectionObserver(function(entries) {
-      for (var j = 0; j < entries.length; j++) {
-        if (entries[j].isIntersecting) {
-          entries[j].target.classList.add("active");
-
-          var bars = entries[j].target.querySelectorAll(".skill-bar-fill");
-          for (var b = 0; b < bars.length; b++) {
-            bars[b].style.width = bars[b].getAttribute("data-width");
-          }
-
-          var ctr = entries[j].target.querySelector(".stat-number");
-          if (ctr && !ctr.getAttribute("data-counted")) {
-            ctr.setAttribute("data-counted", "true");
-            var tgt = parseInt(ctr.getAttribute("data-target"));
-            var cur = 0;
-            var stp = Math.ceil(tgt / 25);
-            var iv = setInterval(function(el, t) {
-              return function() {
-                cur = cur + stp;
-                if (cur >= t) { cur = t; clearInterval(iv); }
-                el.innerHTML = cur + '<span class="stat-accent">+</span>';
-              };
-            }(ctr, tgt), 50);
-          }
-        }
-      }
-    }, { threshold: 0.1 });
-
-    for (var k = 0; k < rEls.length; k++) { obs.observe(rEls[k]); }
-
-    /* ===== MOBILE CONTACT SWAP ===== */
-    function handleMobileContact() {
-      var w = window.innerWidth;
-      var cl = document.querySelector(".contact-left");
-      var items = cl.querySelectorAll(".contact-item");
-
-      if (w <= 768 && !document.querySelector(".contact-items-row")) {
-        var row = document.createElement("div");
-        row.className = "contact-items-row";
-        for (var m = 0; m < items.length; m++) {
-          var ic = items[m].querySelector(".contact-icon");
-          var mt = items[m].querySelector(".contact-meta");
-          var st = mt.querySelector("strong");
-          var sb = mt.querySelector(".contact-meta-sub");
-          var card = document.createElement("div");
-          card.className = "contact-item-compact";
-          card.innerHTML = '<div class="c-icon">' + ic.innerHTML + '</div><strong>' + st.textContent + '</strong><div class="c-val">' + sb.textContent + '</div>';
-          row.appendChild(card);
-          items[m].style.display = "none";
-        }
-        cl.appendChild(row);
-      } else if (w > 768) {
-        var er = document.querySelector(".contact-items-row");
-        if (er) { er.remove(); }
-        for (var n = 0; n < items.length; n++) { items[n].style.display = ""; }
-      }
-    }
-
-    handleMobileContact();
-    window.addEventListener("resize", handleMobileContact);
-
-    /* ===== MOBILE NAV LABEL ===== */
-    var ml = document.querySelector(".mobile-nav-label");
-    function toggleLabel() {
-      if (ml) { ml.style.display = window.innerWidth <= 768 ? "block" : "none"; }
-    }
-    toggleLabel();
-    window.addEventListener("resize", toggleLabel);
+  }).catch(()=>{gResults.innerHTML=`<div class="g-msg">Search failed</div>`});
+}
