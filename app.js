@@ -32,7 +32,7 @@ document.addEventListener('gesturestart', e=>e.preventDefault());
 document.addEventListener('dblclick', e=>e.preventDefault(), {passive:false});
 
 /* music */
-const YT_API_KEY="AIzaSyCSoHoz7LOMSCIC8sslhafFPu7TXFZqUlw";
+const YT_API_KEY="AIzaSyAjUR0xaFU8ng0ZYjAz7fNtZFA9uZsWyZE";
 const DEFAULT_ID="jfKfPfyJRdk";
 const gadget=document.getElementById("gadget"),pblur=document.getElementById("pblur"),gBg=document.getElementById("gBg"),gOrb=document.getElementById("gOrb"),gArt=document.getElementById("gArt"),gTitle=document.getElementById("gTitle"),gArtist=document.getElementById("gArtist"),playIcon=document.getElementById("playIcon"),muteIcon=document.getElementById("muteIcon"),gSearch=document.getElementById("gSearch"),gResults=document.getElementById("gResults");
 let yt,ready=false,playing=false,muted=false,curId=DEFAULT_ID,hist=[{id:DEFAULT_ID,title:"Lofi Girl",artist:"Chill Beats"}],hIdx=0;
